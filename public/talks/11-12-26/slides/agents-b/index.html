@@ -1,4 +1,4 @@
-<!doctype html><html><head><meta charset="utf-8"><title>Their agent too</title>
+<!doctype html><html><head><meta charset="utf-8"><title>Their agent too (b)</title>
 <style>html,body{margin:0;height:100%;background:#f5ede0;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}
 img{width:100%;height:100%;object-fit:contain;display:block}</style></head>
 <body><script>
@@ -6,7 +6,7 @@ img{width:100%;height:100%;object-fit:contain;display:block}</style></head>
 const phone = new URLSearchParams(location.search).has('still');
 document.body.insertAdjacentHTML('afterbegin', phone
   ? '<img src="img/still.jpg" alt="Their agent too">'
-  : '<iframe id="f" src="../../v2-tour/agents-slide/' + (new URLSearchParams(location.search).get('title') ? '?title=' + encodeURIComponent(new URLSearchParams(location.search).get('title')) : '') + '"></iframe>');
+  : '<iframe id="f" src="../../v2-tour/agents-slide-b/' + (new URLSearchParams(location.search).get('title') ? '?title=' + encodeURIComponent(new URLSearchParams(location.search).get('title')) : '') + '"></iframe>');
 </script>
 <script>// arriving on the slide replays its story from the start
 window.deckEnter = () => { try { document.getElementById('f')?.contentWindow.go?.(0); } catch (_e) {} };</script>

@@ -16,10 +16,11 @@
   .zone{position:absolute;width:50%;height:50%;display:flex;padding:22px 24px;box-sizing:border-box;color:#fff;text-shadow:0 2px 0 #0007}
   .zone b{display:block;font:700 19px/1.3 'JetBrains Mono',monospace}
   .zone small{display:block;font:500 14px/1.4 'JetBrains Mono',monospace;opacity:.92;margin-top:3px}
-  .zone i{display:inline-block;margin-top:8px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;font-style:normal;color:#fff6e4;background:#18100acc;padding:3px 8px;text-shadow:none}
+  .zone i{display:inline-block;margin-top:8px;font:700 30px/1.15 'JetBrains Mono',monospace;letter-spacing:.02em;text-transform:none;font-style:normal;color:#fff6e4;background:#18100acc;padding:6px 14px;border-radius:6px;margin-top:12px;text-shadow:none}
   .zone.ss{left:0;bottom:0;align-items:flex-start;padding-top:22px}
   .zone.ms{left:0;top:0;align-items:flex-start}
   .zone.mm{right:0;top:0;align-items:flex-start;justify-content:flex-end;text-align:right}
+  .zone.ss i{font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;padding:3px 8px;border-radius:0;margin-top:8px}
   .zone.mm i{background:#c4531e}
   .zone.sm{right:0;bottom:0;align-items:flex-start;justify-content:flex-end;text-align:right;opacity:.55;padding-top:22px}
   .div-v{position:absolute;left:50%;top:4%;bottom:4%;border-left:3px dotted #fff8}
@@ -33,14 +34,15 @@
   
   .goal{position:absolute;transform:translate(-50%,-55%);font-size:46px;line-height:1;color:var(--amber);-webkit-text-stroke:2px #18100a}
   .pin{position:absolute;transform:translate(-50%,-100%);margin-top:-10px;display:flex;flex-direction:column;align-items:center;gap:4px;z-index:2}
-  .pin .sign{position:absolute;top:30px;left:100%;margin-left:6px;background:#c4531e;color:#fff6e4;border:3px solid var(--ink);box-shadow:4px 4px var(--ink);padding:5px 10px;font:800 15px 'JetBrains Mono',monospace;letter-spacing:.1em;white-space:nowrap}
-  .pin canvas{width:104px;height:104px;image-rendering:pixelated;animation:bob 1.6s ease-in-out infinite}
+  .pin .sign{position:absolute;top:36px;left:100%;margin-left:8px;background:#c4531e;color:#fff6e4;border:3px solid var(--ink);box-shadow:5px 5px var(--ink);padding:7px 13px;font:800 21px 'JetBrains Mono',monospace;letter-spacing:.1em;white-space:nowrap}
+  .pin canvas{width:112px;height:128px;image-rendering:pixelated;animation:bob 1.6s ease-in-out infinite}
   @keyframes bob{50%{transform:translateY(-7px)}}
   html.deck-paused .pin canvas{animation:none}
   .pin.flip .sign{left:auto;right:100%;margin:0 6px 0 0}
   /* detour (?detour=in|out): a loop out of the main line to one extra dot, and back onto it */
   .det{display:none} body.detour .det{display:block}
   .dlab{position:absolute;margin:-12px 0 0 22px;font:700 12px 'JetBrains Mono',monospace;letter-spacing:.1em;text-transform:uppercase;color:#fff6e4;background:#18100acc;padding:3px 8px;white-space:nowrap}
+.plab{position:absolute;transform:translate(-50%,-50%);font:700 34px/1 'JetBrains Mono',monospace;color:#fff6e4;background:#18100acc;padding:8px 16px;border-radius:6px;white-space:nowrap}.plab.sp{background:#c4531e}
 .sub{margin:0;color:#ffca4e;font:600 24px/1.35 'JetBrains Mono',monospace}
 </style></head><body>
 <!-- ?at=ss|sm|mm (where the "you are here" pin stands) &k=kicker &t=title -->
@@ -49,16 +51,17 @@
   <div class="hills"></div><div class="div-v"></div><div class="div-h"></div>
   <svg class="trail" viewBox="0 0 100 100" preserveAspectRatio="none"><path d="M20 87 C 26 70, 22 50, 24 42 C 26 34, 34 32, 46 33 C 60 34, 68 36, 76 37" fill="none" stroke="#fff" stroke-dasharray="2.2 1.6" vector-effect="non-scaling-stroke" style="stroke-width:4px"/><path class="det" d="M22.3 76 C 27 82, 36 81, 39 74 C 41 67, 29 63, 22.6 67" fill="none" stroke="#fff" stroke-dasharray="2.2 1.6" vector-effect="non-scaling-stroke" style="stroke-width:4px"/></svg>
   <!-- same wording and axes as the blog post figure (single-to-multiplayer.svg): players across, agents up -->
-  <div class="zone ss"><div><b>Single-agent, single-player</b><small>you talk to your agent, it does stuff</small><i>most of us today</i></div></div>
-  <div class="zone ms"><div><b>Multi-agent, single-player</b><small>your own team of agents</small><i>woltspace</i></div></div>
-  <div class="zone mm"><div><b>Multi-agent, multiplayer</b><small>your team works with their team</small><i>woltspace + shellphone</i></div></div>
+  <div class="zone ss"><div><b>Single-agent, single-player</b><small>you talk to your agent, it does stuff</small></div></div>
+  <div class="zone ms"><div><b>Multi-agent, single-player</b><small>your own team of agents</small></div></div>
+  <div class="zone mm"><div><b>Multi-agent, multiplayer</b><small>your team works with their team</small></div></div>
   <div class="zone sm"><div><b>Single-agent, multiplayer</b><small>many people share a session</small></div></div>
   <!-- the only places you can land: one stop per checkpoint, the star at the end -->
   <span class="stop" data-at="ss" style="left:20%;top:87%"></span>
   <span class="stop" data-at="ms" style="left:29%;top:35%"></span>
   <span class="stop det" style="left:39%;top:74%"></span><span class="det dlab" style="left:39%;top:74%">what's a wolt?</span>
   <span class="goal" style="left:76%;top:37%">★</span>
-  <div class="pin" id="pin"><div class="sign">YOU ARE HERE</div><canvas id="walker" width="28" height="28"></canvas></div>
+  <span class="plab" style="left:38%;top:43%">woltspace</span><span class="plab sp" style="left:76%;top:45%">shellphone</span>
+  <div class="pin" id="pin"><div class="sign">YOU ARE HERE</div><canvas id="walker" width="28" height="32"></canvas></div>
 </div>
 <div class="wrap"><div class="axis x"><span>one</span>players →<span>many</span></div><div class="axis y"><span>one</span>agents →<span>many</span></div></div>
 <script>
@@ -78,7 +81,8 @@ if (det) {
   if (det === 'out') { pin.style.left = '20%'; pin.style.top = '87%'; pin.querySelector('.sign').textContent = 'BACK ON THE TRAIL'; pin.querySelector('.sign').style.top = '84px'; }
 }
 const L = n => new Promise(r => { const i = new Image(); i.onload = () => r(i); i.src = 'img/' + n + '.png'; });
-L('c-beaver').then(b => { const c = document.getElementById('walker').getContext('2d'); c.drawImage(b, Math.round(14 - b.width / 2), 28 - b.height); });
+Promise.all([L('c-beaver'), L('h-straw-hat')]).then(([b, h]) => { const c = document.getElementById('walker').getContext('2d'); const x = Math.round(14 - b.width / 2), y = 32 - b.height;
+  c.drawImage(b, x, y); c.drawImage(h, Math.round(x + 8.5 - h.width / 2), y + 4 - h.height); });  // hat: the app's Hat Shop anchor for the beaver (middle 8.5, brim 4)
 </script>
 
 <script src="../shared/kit.js"></script>
