@@ -1,0 +1,25 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="wolt-shell" content="off">
+<title>Demo time</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/fonts/fonts.css">
+<style>html,body{margin:0;height:100%;background:#7f98ad;overflow:hidden}
+#scene{position:absolute;inset:0;width:100%;height:100%;border:0;pointer-events:none}
+.big{position:absolute;left:0;right:0;top:24%;text-align:center;color:#f5f1e8;pointer-events:none}
+.big h1{margin:0;font:400 150px/1 'Preahvihear',sans-serif;text-shadow:7px 7px #18100a;animation:pop .7s cubic-bezier(.3,1.5,.5,1) both}
+.big h1 b{font-weight:400;color:#ffca4e}
+.big p{display:inline-block;margin:26px 0 0;background:#1d140c;border:3px solid #18100a;border-radius:10px;box-shadow:6px 6px #18100a99;padding:12px 22px;font:600 26px 'JetBrains Mono',monospace;color:#e8dcc4;animation:pop .7s .25s cubic-bezier(.3,1.5,.5,1) both}
+.big p span{color:#8ed081}.big p i{display:inline-block;width:.6em;height:1.05em;vertical-align:-.15em;background:#8ed081;margin-left:4px;animation:blink 1s steps(1) infinite}
+@keyframes pop{from{opacity:0;transform:translateY(30px) scale(.9)}to{opacity:1;transform:none}}
+@keyframes blink{50%{opacity:0}}</style></head>
+<body>
+<!-- Backdrop = the cover's land with its wolts walking; its heading, card and book are hidden. -->
+<iframe id="scene" src="../cover/index.html?entered=1&nobook=1" title="" tabindex="-1"></iframe>
+<div class="big" id="big"><h1>Demo <b>time</b></h1><p><span>$</span> woltspace start<i></i></p></div>
+<script>
+const f = document.getElementById('scene');
+f.addEventListener('load', () => setTimeout(() => { try { const st = f.contentDocument.createElement('style'); st.textContent = '.scene-heading,.welcome-card,.turn-back{display:none!important}'; f.contentDocument.head.append(st); } catch (_e) {} }, 300));
+window.deckEnter = () => { const b = document.getElementById('big'); b.querySelectorAll('h1,p').forEach(e => { e.style.animation = 'none'; void e.offsetWidth; e.style.animation = ''; }); };
+</script>
+<script src="../shared/kit.js"></script>
+</body></html>

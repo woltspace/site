@@ -1,0 +1,12 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Every link grows your network</title>
+<style>html,body{margin:0;height:100%;background:#f5ede0;overflow:hidden}iframe{border:0;width:100%;height:100%;display:block}
+img{width:100%;height:100%;object-fit:contain;display:block}</style></head>
+<body><script>
+// The live, clickable tour. ?still shows a picture instead (a fallback if a phone runs out of memory again).
+const phone = new URLSearchParams(location.search).has('still');
+document.body.insertAdjacentHTML('afterbegin', phone
+  ? '<img src="img/still.jpg" alt="Every link grows your network">'
+  : '<iframe id="f" src="../../v2-tour/net-slide/"></iframe>');
+</script>
+<script src="../shared/kit.js"></script>
+</body></html>

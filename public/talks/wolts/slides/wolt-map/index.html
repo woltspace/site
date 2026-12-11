@@ -1,0 +1,35 @@
+<!doctype html><html lang="en"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<meta name="wolt-shell" content="off">
+<title>A wolt, in the lodge</title>
+<link rel="icon" href="data:,">
+<link rel="stylesheet" href="../shared/fonts/fonts.css">
+<style>html,body{margin:0;height:100%;background:#cfe3ee;overflow:hidden}
+#map{position:absolute;inset:0;border:0;width:100%;height:100%;display:block}
+/* commie's window (slide 5's terminal + card), floating over the map like the lodge app's terminal */
+.float{position:absolute;z-index:3;left:165px;top:4px;width:974px;height:533px;transform:scale(1);transform-origin:0 0;border-radius:14px;overflow:hidden;
+  border:3px solid #18100a;box-shadow:10px 12px 0 #18100a55,0 24px 60px #18100a55;background:#1b1510;animation:pop .5s cubic-bezier(.3,1.4,.5,1) both}
+.float iframe{position:absolute;left:-166px;top:-135px;width:1305px;height:816px;border:0}
+@keyframes pop{from{opacity:0;transform:translateY(24px) scale(.96)}to{opacity:1;transform:scale(1)}}
+.cap{position:absolute;left:4%;top:578px;background:#18100a8c;border:2px solid #18100a;border-radius:14px;box-shadow:5px 5px #18100a55;padding:14px 24px 18px;z-index:2;color:#f5f1e8;pointer-events:none}
+.cap h1{margin:0;font:400 64px/1 'Preahvihear',sans-serif;text-shadow:4px 4px #18100a}
+.cap p{margin:12px 0 0;font:600 20px 'JetBrains Mono',monospace;text-shadow:2px 2px #18100a}.cap h1{min-width:290px;transition:opacity .25s,transform .25s}.cap h1.out{opacity:0;transform:translateY(-14px)}
+</style></head>
+<body>
+<!-- The simple lodge (slide 7) with commie walking on the grass; commie's window floats over it. Hat and harness picked in the window show on the map too. -->
+<iframe id="map" src="../lodge/index.html?solo=commie" title="The lodge"></iframe>
+<div class="cap"><h1 id="cyc">Wolts</h1><p>teammates on your machine</p></div>
+<div class="float" id="win"><iframe id="f" src="../../v2-tour/tour-slide/?mode=wolt" title="commie"></iframe></div>
+
+<script src="../shared/kit.js"></script>
+<script>
+// the window's hat/harness -> the map's commie
+addEventListener('message',e=>{ if(e.data&&e.data.wolt) try{ document.getElementById('map').contentWindow.postMessage(e.data,'*') }catch(_e){} });
+window.deckEnter=()=>{ window.cycleStart?.(); try{ document.getElementById('f').contentWindow.go?.(0) }catch(_e){} const w=document.getElementById('win'); w.style.animation='none'; void w.offsetWidth; w.style.animation='' };
+</script>
+<script>
+// only with ?cycle: cycle the title Humans → Agents → Lodges → Wolts, looping. Off by default: the title is just "Wolts".
+if(new URLSearchParams(location.search).has('cycle'))(()=>{const W=['Humans','Agents','Lodges','Wolts'],h=document.getElementById('cyc');let i=3,t;
+ const step=()=>{h.classList.add('out');setTimeout(()=>{i=(i+1)%W.length;h.textContent=W[i];h.classList.remove('out')},250);t=setTimeout(step,i===W.length-2?3200:1600)};
+ window.cycleStart=()=>{clearTimeout(t);i=3;h.textContent='Wolts';h.classList.remove('out');t=setTimeout(step,2000)};cycleStart()})();
+</script>
+</body></html>

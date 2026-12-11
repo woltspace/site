@@ -1,0 +1,27 @@
+/* ?theme=sp: the shellphone.dev look (cream + grid, bold sans titles, orange accents). Loaded by kit.js. */
+html:has(body.sp),body.sp{background:#f5f1e8!important;color:#18100a}
+body.sp{background-image:linear-gradient(#ddd5c588 1px,transparent 1px),linear-gradient(90deg,#ddd5c588 1px,transparent 1px)!important;background-size:2.2vw 2.2vw!important}
+body.sp .k{color:#c4531e;font-family:ui-monospace,Menlo,monospace;font-weight:700}
+body.sp h1{font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;font-weight:700;letter-spacing:-.035em;color:#18100a}
+body.sp h1 em{color:#c4531e;font-style:normal}
+body.sp p,body.sp .txt p,body.sp .stats{color:#5c4d3c}
+body.sp p b,body.sp .stats b{color:#c4531e}
+/* shellphone-pwa */
+body.sp .tag{color:#8a7a68}
+body.sp .tag.a{color:#18100a}body.sp .tag.b,body.sp .tag.c{color:#fff}
+body.sp .try div{color:#5c4d3c}
+body.sp .try .site{color:#c4531e}
+body.sp .phone{box-shadow:0 30px 60px #18100a33}
+/* examples */
+body.sp .s{box-shadow:0 .4vw 2vw #18100a22;border-color:#ddd5c5}
+/* handoff */
+body.sp .win{box-shadow:0 0 0 1px #ddd5c5,0 30px 60px #18100a22}
+/* graph */
+/* room + wolt-count pills stay dark: keep their light text */
+body.sp .node .who{font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;font-weight:700;fill:#18100a}
+
+body.sp .grow{fill:#c4531e;stroke:#f5f1e8}
+/* pool */
+body.sp .who{fill:#18100a;stroke:#f5f1e8;font-family:-apple-system,BlinkMacSystemFont,"Inter",system-ui,sans-serif;font-weight:700}
+body.sp .gives{fill:#c4531e;stroke:#f5f1e8}
+body.sp .ln{stroke:#5c4d3c;stroke-width:3.5}
