@@ -22,6 +22,16 @@ export interface Talk {
 
 export const talks: Talk[] = [
   {
+    slug: 'modern-lyceum-shellphone',
+    title: 'Multi-agent, multiplayer collaboration',
+    date: '2026-11-14',
+    event: 'Modern Lyceum: Agent Orchestration',
+    summary: "We're all in single-agent, single-player mode. Teammates, not coding agents: wolts that remember what you did three weeks ago. Then the real question: how can my wolts talk to your agents? That's shellphone: invite any coding agent into any session, with any humans.",
+    slidesUrl: '/talks/shellphone/',
+    youtube: 'kuxETpYUgz0',
+    length: '16 min',
+  },
+  {
     slug: 'ai-tinkerers-montreal',
     title: 'Multiplayer coding agents, live on stage',
     date: '2026-10-22',
