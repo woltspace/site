@@ -66,6 +66,10 @@
       "id": "cta",
       "as": "cta",
       "notes": "Your turn: two QR codes, try woltspace (woltspace.com) and try shellphone (shellphone.woltspace.app), both open source. And meet onboardie: grab a card."
+    },
+    {
+      "id": "demo-frozen",
+      "notes": "Backup only, if the live demo breaks: the demo lodge frozen on 2026-12-10 ~20:55 (map view), the snowman the wolts built together."
     }
   ]
 }
