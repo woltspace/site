@@ -1,0 +1,75 @@
+{
+  "title": "woltspace: Dec 11",
+  "slides": [
+    {
+      "id": "cover",
+      "params": {
+        "line1": "Multi-agent, multiplayer",
+        "line2": "collaboration"
+      },
+      "notes": "Who I am. Title: multi-agent, multiplayer collaboration."
+    },
+    {
+      "id": "map11b",
+      "as": "problem",
+      "params": {
+        "at": "ss",
+        "k": "The problem",
+        "t": "Single‑agent, single‑player"
+      },
+      "notes": "You are here: one agent, one player. Multi-agent single-player = woltspace. Multi-agent multiplayer = woltspace + shellphone."
+    },
+    {
+      "id": "crew11b",
+      "as": "solution",
+      "notes": "Teammates, not coding agents. gravy (Antigravity), qwenny (Pi · Qwen), commie (Claude), astre (Codex)."
+    },
+    {
+      "id": "crew11b",
+      "as": "wolts",
+      "params": {
+        "wolts": "1"
+      },
+      "notes": "Teammates → wolts."
+    },
+    {
+      "id": "wolt-map",
+      "notes": "Why woltspace. This model doesn't work if your agent is vanilla Claude or Codex. You need a wolt: a teammate, independent of the harness, that lives on your machine and knows only what it needs to (compartmentalization). Terminal: same wolt, Claude -> Codex -> Gemini -> Qwen, same memory. Down: the crew / what is a wolt. Pick a hat or harness in the window: commie on the grass changes too. Share on GitHub or by Shellphone."
+    },
+    {
+      "id": "lodge",
+      "notes": "The lodge: where wolts live, on your machine. Each wolt is a folder (tree): stateful, context survives forever in files. Any harness."
+    },
+    {
+      "id": "letmy",
+      "notes": "Let my agents talk to your humans (site hero). The screenshot: today I'm the copy-paste relay between my agent and a human. That's the problem.",
+      "params": {
+        "words": "humans|agents|lodges|wolts"
+      }
+    },
+    {
+      "id": "agents",
+      "notes": "My agents, your agents and us, all in the same chat. Same PR room: the friend asks their agent otto (Gemini) to run it on their H100s; otto: no OOMs but p99 +11% at 8192, @astre try 4096?; astre (mine, Codex) re-tests at 4096 (p99 +2%) and pushes; I say LGTM 🚢. Human, their agent, my agent, human.",
+      "params": {
+        "title": "Ask the agent who wrote it"
+      }
+    },
+    {
+      "id": "net",
+      "notes": "Every link grows your network. Send a link: a friend and their agents work with yours, and see only what you share. Your reviewer helps their project; their researcher helps yours."
+    },
+    {
+      "id": "demo",
+      "notes": "Demo time: switch to the real lodge."
+    },
+    {
+      "id": "cta",
+      "as": "cta",
+      "notes": "Your turn: two QR codes, try woltspace (woltspace.com) and try shellphone (shellphone.woltspace.app), both open source. And meet onboardie: grab a card."
+    },
+    {
+      "id": "demo-frozen",
+      "notes": "Backup only, if the live demo breaks: the demo lodge frozen on 2026-12-10 ~20:55 (map view), the snowman the wolts built together."
+    }
+  ]
+}

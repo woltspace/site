@@ -1,0 +1,35 @@
+<!doctype html><html><head><meta charset="utf-8"><title>Let my agents talk to your humans</title>
+<link href="https://fonts.googleapis.com/css2?family=DM+Sans:wght@400;500;700&family=JetBrains+Mono:wght@400;600;700&family=Preahvihear&family=Caveat:wght@700&display=swap" rel="stylesheet">
+<style>
+:root{--bg:#f6efe2;--ink:#2a1d12;--mut:#7b6a58;--acc:#c96f3b;--line:#e4d6bf;--disp:'Preahvihear',system-ui,sans-serif;--mono:'JetBrains Mono',ui-monospace,monospace}
+html,body{margin:0;width:100%;height:100%;background:var(--bg);color:var(--ink);overflow:hidden;font-family:'DM Sans',sans-serif}
+.term{position:absolute;left:4vw;top:15vw;border:.15vw solid var(--ink);border-radius:1.1vw;background:#fffaf1;box-shadow:.6vw .6vw 0 var(--acc);overflow:hidden}
+.bar{display:flex;align-items:center;gap:.5vw;padding:.7vw 1vw;border-bottom:.1vw solid var(--line);background:#f1e6d2;font:.95vw var(--mono);color:var(--mut)}
+.bar i{width:.8vw;height:.8vw;border-radius:50%;display:inline-block}
+.tb{padding:1.8vw 2.4vw 2.2vw}.cmd{font:1.15vw var(--mono);margin:0 0 1vw;color:var(--mut)}.cmd b{color:var(--acc);font-weight:400}
+h1{font:400 3.5vw/1.15 var(--disp);margin:0;white-space:nowrap;box-sizing:content-box;padding-right:.6em}h1 .l1,h1 .l2{display:block}
+h1 .kw{font-family:var(--mono);color:var(--acc)}
+h1 .car{display:inline-block;width:.5em;height:.9em;background:var(--acc);vertical-align:-.08em;margin-left:.06em;animation:bl 1.1s steps(1) infinite}h1 .car.busy{animation:none}@keyframes bl{50%{opacity:0}}
+.shot{position:absolute;right:3vw;top:9vw;width:41vw;border:.2vw solid var(--ink);border-radius:.8vw;box-shadow:.6vw .6vw 0 #0003;overflow:hidden}
+.shot img{display:block;width:100%}
+.note{position:absolute;right:8vw;top:4vw;font:700 2.4vw 'Caveat',cursive;color:var(--acc);transform:rotate(-2deg)}
+</style></head><body>
+<div class="note">today: I'm the copy-paste relay ↓</div>
+<div class="term"><div class="bar"><i style="background:#e0614f"></i><i style="background:#e9b44c"></i><i style="background:#5fb167"></i>&nbsp;~/lodge</div>
+<div class="tb"><p class="cmd"><b>$</b> woltspace start</p>
+<h1 id="hh"><span class="l1">Let my <span class="kw" data-words="agents|humans">agents</span></span><span class="l2">talk to your <span class="kw" data-words="agents|humans|agents">agents</span>.</span></h1></div></div>
+<div class="shot"><img src="relay.png" alt="Slack: 'Claude said it found the issue, is this it?' with a terminal screenshot"></div>
+<script>
+(()=>{const h=document.getElementById('hh'),slots=[...h.querySelectorAll('.kw')],car=document.createElement('span');car.className='car';
+ const WQ=new URLSearchParams(location.search).get('words');if(WQ)slots.forEach(k=>k.dataset.words=WQ);
+ const BEAT=1100,EVERY=[2,3],Wd=slots.map(k=>k.dataset.words.split('|')),idx=WQ?[Math.max(0,Wd[0].indexOf('agents')),Math.max(0,Wd[1].indexOf('humans'))]:[0,0];
+ if(WQ){slots[0].textContent=Wd[0][idx[0]];slots[1].textContent=Wd[1][idx[1]]}
+ function retype(si,delay){const kw=slots[si],word=Wd[si][idx[si]];setTimeout(()=>{kw.after(car);car.classList.add('busy');
+   (function erase(){if(kw.textContent.length){kw.textContent=kw.textContent.slice(0,-1);return setTimeout(erase,32)}
+    let n=0;(function type(){kw.textContent=word.slice(0,++n);if(n<word.length)return setTimeout(type,62);car.classList.remove('busy')})()})()},delay)}
+ function fit(){const save=slots.map(k=>k.textContent);slots.forEach(k=>k.textContent='humans');h.style.minWidth='';h.style.minWidth=h.scrollWidth+'px';slots.forEach((k,i)=>k.textContent=save[i])}fit();document.fonts&&document.fonts.ready.then(fit);addEventListener('resize',fit);
+ slots[1].after(car);let beat=0;
+ setInterval(()=>{beat++;let d=0;EVERY.forEach((e,si)=>{if(beat%e===0){idx[si]=(idx[si]+1)%Wd[si].length;retype(si,d);d+=BEAT*.45}})},BEAT)})();
+</script>
+<script src="../shared/kit.js"></script>
+</body></html>
