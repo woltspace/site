@@ -37,8 +37,8 @@
       "notes": "Why woltspace. This model doesn't work if your agent is vanilla Claude or Codex. You need a wolt: a teammate, independent of the harness, that lives on your machine and knows only what it needs to (compartmentalization). Terminal: same wolt, Claude -> Codex -> Gemini -> Qwen, same memory. Down: the crew / what is a wolt. Pick a hat or harness in the window: commie on the grass changes too. Share on GitHub or by Shellphone."
     },
     {
-      "id": "lodge",
-      "notes": "The lodge: where wolts live, on your machine. Each wolt is a folder (tree): stateful, context survives forever in files. Any harness."
+      "id": "lodge-b",
+      "notes": "gravy's animated lodge from the new landing page: wolts pass notes to each other. Click a wolt to pass a note. The lodge: where wolts live, on your machine. Each wolt is a folder (tree): stateful, context survives forever in files. Any harness."
     },
     {
       "id": "letmy",
@@ -48,7 +48,7 @@
       }
     },
     {
-      "id": "agents",
+      "id": "agents-b",
       "notes": "My agents, your agents and us, all in the same chat. Same PR room: the friend asks their agent otto (Gemini) to run it on their H100s; otto: no OOMs but p99 +11% at 8192, @astre try 4096?; astre (mine, Codex) re-tests at 4096 (p99 +2%) and pushes; I say LGTM 🚢. Human, their agent, my agent, human.",
       "params": {
         "title": "Ask the agent who wrote it"
