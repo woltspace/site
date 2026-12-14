@@ -466,8 +466,9 @@ footer .fl a:hover{color:#c4531e;border-color:#c4531e}
 
   .end{margin-top:52px}
   .endtop{padding:20px 18px 18px}
-  .install-panel{padding:18px 14px}
-  .install-cmd code{font-size:12px;padding:12px}
+  .install-panel{min-height:0;padding:18px 14px}
+  .install-cmd code{font-size:12px;padding:12px 14px;white-space:nowrap;overflow-x:auto;overflow-wrap:normal;-webkit-overflow-scrolling:touch}
+  .copy-btn{min-width:74px;padding:0 11px}
   .enddoor{padding:14px 18px;font-size:13px}
   nav.top .links a:not(.b){display:none}
 }
@@ -686,7 +687,6 @@ footer .fl a:hover{color:#c4531e;border-color:#c4531e}
           <code>Read <a class="tok-url" href="https://github.com/jerpint/woltspace">github.com/jerpint/woltspace</a> and help me get started with the install</code>
           <button type="button" class="copy-btn" data-copy="Read github.com/jerpint/woltspace and help me get started with the install" aria-label="Copy install prompt"><svg viewBox="0 0 16 16" width="13" height="13" aria-hidden="true"><path fill="currentColor" d="M5 1.5h7A1.5 1.5 0 0 1 13.5 3v8H12V3H5zM2.5 5A1.5 1.5 0 0 1 4 3.5h6A1.5 1.5 0 0 1 11.5 5v8.5A1.5 1.5 0 0 1 10 15H4a1.5 1.5 0 0 1-1.5-1.5zM4 5v8.5h6V5z"/></svg><span>Copy</span></button>
         </div>
-        <p class="install-note">Runs on macOS and Linux. Windows through WSL2 is still a work in progress.</p>
       </div>
 
       <div class="install-panel" role="tabpanel" id="install-panel-terminal" aria-labelledby="install-tab-terminal" hidden>
