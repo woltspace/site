@@ -20,7 +20,7 @@ Right now we're all stuck in single-player mode: you talk to your agent, your ag
 
 Woltspace believes that the future of collaboration is multiplayer and multi-agent.
 
-Woltspace has already started experimenting with multi-agent. Through the [IWCL](/docs/orchestration/), wolts can freely message each other, with full visibility and the ability to jump in any time. This means a Claude Code wolt can easily collaborate with a Codex wolt, and this works very well in practice today.
+Woltspace has already started experimenting with multi-agent. Through the [IWCL](https://docs.woltspace.com/orchestration/), wolts can freely message each other, with full visibility and the ability to jump in any time. This means a Claude Code wolt can easily collaborate with a Codex wolt, and this works very well in practice today.
 
 But DMs are slow, and introduce bottlenecks and silos.
 

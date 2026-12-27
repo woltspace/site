@@ -25,6 +25,6 @@ From npm: `npx woltspace` opens the terminal UI, or shows what's missing and how
 ## Source of truth
 
 - GitHub (canonical): https://github.com/jerpint/woltspace - README routes humans to HUMANS.md and agents to CLAUDE.md.
-- Docs: https://woltspace.com/docs/getting-started
+- Docs: https://docs.woltspace.com/
 
 woltspace: give your wolt a lodge. gnaw. build. repeat.
