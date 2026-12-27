@@ -4,9 +4,6 @@ import starlight from '@astrojs/starlight';
 
 export default defineConfig({
   site: 'https://woltspace.com',
-  redirects: {
-    '/docs': '/docs/getting-started',
-  },
   integrations: [
     starlight({
       title: 'woltspace',
@@ -14,7 +11,6 @@ export default defineConfig({
       disable404Route: true,
       description: 'a place for builders to build',
       favicon: '/favicon.svg',
-      // Docs pages share the site's card too.
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://woltspace.com/og-image.png' } },
         { tag: 'meta', attrs: { property: 'og:image:width', content: '1200' } },
@@ -28,25 +24,8 @@ export default defineConfig({
       social: [
         { icon: 'github', label: 'GitHub', href: 'https://github.com/jerpint/woltspace' },
       ],
-      editLink: {
-        baseUrl: 'https://github.com/woltspace/site/edit/main/',
-      },
-      sidebar: [
-        {
-          label: 'docs',
-          items: [
-            { label: 'Getting started', slug: 'docs/getting-started' },
-            { label: 'Wolts', slug: 'docs/wolts' },
-            { label: 'The TUI', slug: 'docs/tui' },
-            { label: 'Telegram', slug: 'docs/telegram' },
-            { label: 'Apps', slug: 'docs/apps' },
-            { label: 'External access', slug: 'docs/external-access' },
-            { label: 'Scheduling', slug: 'docs/scheduling' },
-            { label: 'Wolt orchestration', slug: 'docs/orchestration' },
-            { label: 'Bring your harness', slug: 'docs/bring-your-harness' },
-          ],
-        },
-      ],
+      // No docs here any more, so nothing to search.
+      pagefind: false,
     }),
   ],
 });
