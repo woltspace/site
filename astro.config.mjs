@@ -9,7 +9,7 @@ export default defineConfig({
       title: 'woltspace',
       // Our own src/pages/404.astro, in the lodge look, serves every missing page.
       disable404Route: true,
-      description: 'a place for builders to build',
+      description: 'building at the speed of thought',
       favicon: '/favicon.svg',
       head: [
         { tag: 'meta', attrs: { property: 'og:image', content: 'https://woltspace.com/og-image.png' } },
